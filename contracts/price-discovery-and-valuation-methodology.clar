@@ -194,7 +194,9 @@
     (comparables-bonus (* comparables-count u3))
     (market-data-bonus (* market-data-quality u2))
   )
-    (min u100 (+ base-score comparables-bonus market-data-bonus))
+    (if (<= (+ base-score comparables-bonus market-data-bonus) u100)
+        (+ base-score comparables-bonus market-data-bonus)
+        u100)
   )
 )
 
@@ -204,8 +206,8 @@
   (previous-avg uint)
 )
   (if (> current-avg previous-avg)
-      (/ (* (- current-avg previous-avg) 100) previous-avg)
-      (* -1 (/ (* (- previous-avg current-avg) 100) previous-avg))
+      (to-int (/ (* (- current-avg previous-avg) u100) previous-avg))
+      (* -1 (to-int (/ (* (- previous-avg current-avg) u100) previous-avg)))
   )
 )
 
